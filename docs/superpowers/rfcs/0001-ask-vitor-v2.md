@@ -58,9 +58,10 @@ Ask Vitor v2 addresses both. It is an assistant that knows Vitor's public side w
 |---|---|---|
 | **Site visitor** (anyone who reads the site or blog) | To ask about Vitor and get a clear, short answer that stays in scope | Confirmed |
 | **Vitor, as a learner** | One project that covers the full AI Engineer lifecycle, learned by building | Confirmed |
-| Recruiter or hiring manager | To check his fit quickly | ⏳ Q3: a separate persona, or one kind of site visitor? |
-| Technical interviewer reading the repo | To see design decisions, evals and trade-offs | ⏳ Q3 |
-| MCP client or agent | To query Vitor's profile as a tool | ⏳ Q3 |
+| **Recruiter or hiring manager** | To check his fit for a role quickly: stack, seniority, availability | Confirmed |
+| **Technical interviewer reading the repo** | To see design decisions, evals and trade-offs, and how he works with AI | Confirmed |
+| **MCP client or agent** | To query Vitor's profile as a tool | Confirmed |
+| **Friends coming from Instagram** | Casual questions about hobbies and what he's up to, mostly in Portuguese, on a phone, inside Instagram's in-app browser | Confirmed |
 
 ## 4. Why now
 
@@ -81,6 +82,10 @@ HashiCorp's rule applies: no priority labels, because everything listed here is 
 | R5 | The knowledge it draws on is enriched beyond today's content, mainly hobbies and public parts of his personal life | Site visitor | Vitor, 2026-12-03 |
 | R6 | The project covers the full lifecycle (theory, design, build, evaluation, production), done the way a company project is | Vitor as learner | Vitor, 2026-12-03 |
 | R7 | The chat can be embedded in his own interfaces, starting with the github.io site | Site visitor | Vitor, 2026-12-03 |
+| R8 | A recruiter can get his stack, seniority and how to contact him in one or two questions | Recruiter | Vitor, 2026-12-03 (persona); wording by Claude, to confirm |
+| R9 | The repo explains its design decisions, eval results and trade-offs so a reader can follow them without running anything | Interviewer | Vitor, 2026-12-03 (persona); wording by Claude, to confirm |
+| R10 | Agents can query the same knowledge through MCP, under the same scope and safety rules as the chat | MCP client | Vitor, 2026-12-03 |
+| R11 | The chat works on a phone inside Instagram's in-app browser, and answers in the language of the question (PT or EN) | Friends via Instagram | Vitor, 2026-12-03 (persona); wording by Claude, to confirm |
 
 **In scope** (Vitor, 2026-12-03):
 
