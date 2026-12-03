@@ -34,20 +34,33 @@ How we fill it: Claude asks one question at a time and Vitor answers. Each answe
 
 ## 1. Background
 
-⏳ Q1. What is Ask Vitor today (v1), why did you build it, and what happened after it shipped?
+Ask Vitor began as a way to learn LLM engineering by building something real, not as a product need. The method is project-based learning: you learn by building, not only by reading. The project follows the full lifecycle of a work project at a company:
+
+- theory
+- design
+- implementation
+- evaluation
+- production infrastructure
+
+The modern RAG architecture that AI Engineer roles ask for today runs through all of it.
+
+The thing being built is a chatbot that answers questions about Vitor. It is embedded first in his site, jvitorcosta.github.io, which also serves as his blog. v1 proved the idea works locally, with a small local model and a static context, but nobody can reach it and it does not use real retrieval.
 
 ## 2. Problem statement
 
-⏳ Q2. Which problem, in one or two sentences, makes v1 not enough?
+Visitors to Vitor's site have no quick way to ask about him: his career, his public projects, his hobbies. Today the answers are spread across pages or missing, and nothing answers in a conversation. Vitor also lacks a project that shows end to end the skills an AI Engineer is hired for, from RAG and evals through safety to production.
+
+Ask Vitor v2 addresses both. It is an assistant that knows Vitor's public side well and gives clear, short answers that stay in scope. It runs safely in production on his site and is built the way a company project would be.
 
 ## 3. Users and personas
 
-⏳ Q3. Who uses or reads this, and what does each of them want from it? Candidate personas:
-
-- A recruiter or hiring manager on the site
-- A technical interviewer who opens the repo
-- An MCP client or agent
-- Vitor, as a learner
+| Persona | Wants | Status |
+|---|---|---|
+| **Site visitor** (anyone who reads the site or blog) | To ask about Vitor and get a clear, short answer that stays in scope | Confirmed |
+| **Vitor, as a learner** | One project that covers the full AI Engineer lifecycle, learned by building | Confirmed |
+| Recruiter or hiring manager | To check his fit quickly | ⏳ Q3: a separate persona, or one kind of site visitor? |
+| Technical interviewer reading the repo | To see design decisions, evals and trade-offs | ⏳ Q3 |
+| MCP client or agent | To query Vitor's profile as a tool | ⏳ Q3 |
 
 ## 4. Why now
 
@@ -61,7 +74,23 @@ HashiCorp's rule applies: no priority labels, because everything listed here is 
 
 | # | Requirement | Persona | Source |
 |---|---|---|---|
-| R1 | | | |
+| R1 | Anyone on the site can open the chat and ask a question about Vitor, with no sign-in | Site visitor | Vitor, 2026-12-03 |
+| R2 | Answers are clear and short, and stay inside the scope list below | Site visitor | Vitor, 2026-12-03 |
+| R3 | Out-of-scope questions are declined politely, never answered | Site visitor | Vitor, 2026-12-03 |
+| R4 | It never reveals private personal information, even when asked directly or tricked | Site visitor, Vitor | Vitor, 2026-12-03 |
+| R5 | The knowledge it draws on is enriched beyond today's content, mainly hobbies and public parts of his personal life | Site visitor | Vitor, 2026-12-03 |
+| R6 | The project covers the full lifecycle (theory, design, build, evaluation, production), done the way a company project is | Vitor as learner | Vitor, 2026-12-03 |
+| R7 | The chat can be embedded in his own interfaces, starting with the github.io site | Site visitor | Vitor, 2026-12-03 |
+
+**In scope** (Vitor, 2026-12-03):
+
+- Professional career
+- Public GitHub projects
+- Hobbies
+- Parts of his personal life he has made public
+- Blog posts
+
+**Never shared**: anything personal that isn't public. ⏳ Q10 will name the categories.
 
 ## 6. Success metrics
 
@@ -143,6 +172,7 @@ Out of scope: the site's own repo, apart from the `ask_api` URL.
 
 - The PRs #4/#5 decision (spec "Open PRs" section, recommendation A).
 - The Groq model and the τ value, both decided by evals.
+- Plan impact of R5: the phased plan has no content work yet. Enriching the knowledge base (hobbies, public personal life) and deciding where it lives (the site's `knowledge.json`, the blog, or both) needs a phase or a step of its own.
 
 ## 14. Decision record
 
