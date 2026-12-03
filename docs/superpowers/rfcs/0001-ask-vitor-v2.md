@@ -65,7 +65,12 @@ Ask Vitor v2 addresses both. It is an assistant that knows Vitor's public side w
 
 ## 4. Why now
 
-⏳ Q4. Why work on this now rather than later? For example the job search, an interview timeline, or the learning plan.
+Two reasons, both active now (Vitor, 2026-12-03):
+
+- **Job search.** Vitor is applying for AI Engineer roles. Interviewers there ask about RAG, evals, guardrails and production LLM systems, and a live project he can point to and talk through is worth more than a list of courses.
+- **Study plan.** The project is the hands-on side of his LLM study plan, so each phase gives him practice in a topic he is studying.
+
+What this means for the plan: each phase should leave something he can show and talk about in an interview. A good working version on the site sooner beats a perfect one later.
 
 ## 5. Requirements
 
