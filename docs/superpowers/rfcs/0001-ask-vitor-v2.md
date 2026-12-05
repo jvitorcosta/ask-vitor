@@ -198,7 +198,7 @@ The credits also change the Haiku question. Haiku could run from the start witho
 
 ## 12. Rollout and milestones
 
-📝 The [phased plan](../plans/2026-12-03-ask-vitor-v2-phased-plan.md), phases 0–8. It is revised from this RFC once Part 1 is filled.
+The [phased plan](../plans/2026-12-03-ask-vitor-v2-phased-plan.md), revised from this RFC on 2026-12-05. It has phases 0–8, plus content track C (R5) and a "How we develop" section on the agent workflow. Its overview maps each phase to the requirements it serves, and each success metric to the phase where it is checked.
 
 ## 13. Open questions
 
