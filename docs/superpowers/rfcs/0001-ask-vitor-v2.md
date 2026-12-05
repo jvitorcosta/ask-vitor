@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Author | Vitor (filled with Claude, one question at a time) |
-| Status | **Draft** (Draft → In review → Approved → Superseded) |
+| Status | **In review** (Draft → In review → Approved → Superseded) |
 | Created | 2026-12-03 |
 | Reviewers | Vitor |
 | Related | [design spec](../specs/2026-12-03-ask-vitor-v2-design.md), [phased plan](../plans/2026-12-03-ask-vitor-v2-phased-plan.md), [diagram](../diagrams/ask-vitor-v2-architecture.drawio.png) |
@@ -202,7 +202,6 @@ The credits also change the Haiku question. Haiku could run from the start witho
 
 ## 13. Open questions
 
-- ⏳ Q14: Vitor still has to confirm the 📝 drafts in §8, §10 and §11.
 - The default model and the τ value are decided by the evals.
 - Plan impact of R5, decided 2026-12-05: the new content (hobbies, public personal life) is written as blog posts, and `knowledge.json` is generated from them and from the existing facts. Vitor writes; Claude helps draft. The phased plan needs a content step for this.
 
@@ -218,4 +217,5 @@ The credits also change the Haiku question. Haiku could run from the start witho
 | 2026-12-05 | New content written as blog posts, with `knowledge.json` generated from them | Vitor |
 | 2026-12-05 | PRs #4/#5: option A (merge both, then remove `web/` and the Vercel files) | Vitor |
 | 2026-12-05 | Requirements R8, R9 and R11 as worded | Vitor |
+| 2026-12-05 | Drafts in §8, §10 and §11 confirmed (Q14); RFC moved to In review | Vitor |
 | 2026-12-05 | Orchestration: LangGraph, not the Claude Agent SDK. Claude (Haiku) stays a candidate model behind the router | Vitor |
