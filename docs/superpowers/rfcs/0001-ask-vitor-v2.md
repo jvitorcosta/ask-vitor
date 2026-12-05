@@ -178,7 +178,7 @@ Engineering baseline (Vitor, 2026-12-05):
 
 Vitor confirmed on 2026-12-05: Qdrant, LangGraph, Groq and Gemini, with a small Llama model as an option and Gemini preferred when both work.
 
-**New alternative raised by Vitor: the Claude Agent SDK instead of LangGraph.** Vitor has Anthropic API credits, so it is a real option. ⏳ Q17 decides between:
+**New alternative raised by Vitor: the Claude Agent SDK instead of LangGraph.** Vitor has Anthropic API credits, so it is a real option. **Decided 2026-12-05: LangGraph.** The options were:
 
 - **LangGraph**: the graph is model-neutral, it fits the free-model-first plan, and it is the name AI Engineer job posts ask for most.
 - **Claude Agent SDK**: less glue code and Claude-native tool use. It ties orchestration to Claude models, so the free-model phase would need its own path.
@@ -203,7 +203,6 @@ The credits also change the Haiku question. Haiku could run from the start witho
 ## 13. Open questions
 
 - ⏳ Q14: Vitor still has to confirm the 📝 drafts in §8, §10 and §11.
-- ⏳ Q17: LangGraph or the Claude Agent SDK for orchestration (see §10).
 - The default model and the τ value are decided by the evals.
 - Plan impact of R5, decided 2026-12-05: the new content (hobbies, public personal life) is written as blog posts, and `knowledge.json` is generated from them and from the existing facts. Vitor writes; Claude helps draft. The phased plan needs a content step for this.
 
@@ -219,3 +218,4 @@ The credits also change the Haiku question. Haiku could run from the start witho
 | 2026-12-05 | New content written as blog posts, with `knowledge.json` generated from them | Vitor |
 | 2026-12-05 | PRs #4/#5: option A (merge both, then remove `web/` and the Vercel files) | Vitor |
 | 2026-12-05 | Requirements R8, R9 and R11 as worded | Vitor |
+| 2026-12-05 | Orchestration: LangGraph, not the Claude Agent SDK. Claude (Haiku) stays a candidate model behind the router | Vitor |
