@@ -26,7 +26,9 @@ How we fill it: Claude asks one question at a time and Vitor answers. Each answe
 
 ## Summary
 
-⏳ Written last, in 3 to 5 sentences: the problem, the proposal and the expected outcome.
+Visitors to Vitor's site have no quick way to learn about his career, his public projects or his hobbies. These visitors include recruiters, interviewers, and friends coming from Instagram. Vitor also needs one project that shows, end to end, the skills an AI Engineer is hired for.
+
+Ask Vitor v2 is a chat assistant on his github.io site, also available over MCP. It answers in Portuguese or English, only from public sources, and declines anything outside that scope or on the never-share list. It is built like a company project: a LangGraph flow, hybrid RAG on Qdrant, evals with an LLM judge as a CI gate, guardrails, and a blue-green deploy on Cloud Run. It costs about $1 a month or less. Success means correct, safe answers on desktop and mobile, and a project Vitor can use and explain in interviews.
 
 ---
 
@@ -76,7 +78,7 @@ What this means for the plan: each phase should leave something he can show and 
 
 HashiCorp's rule applies: no priority labels, because everything listed here is required for this phase. Whatever is not required goes to Non-goals.
 
-⏳ Q5. Requirements in user terms, with no technology named.
+Requirements in user terms, with no technology named.
 
 | # | Requirement | Persona | Source |
 |---|---|---|---|
@@ -87,10 +89,10 @@ HashiCorp's rule applies: no priority labels, because everything listed here is 
 | R5 | The knowledge it draws on is enriched beyond today's content, mainly hobbies and public parts of his personal life | Site visitor | Vitor, 2026-12-03 |
 | R6 | The project covers the full lifecycle (theory, design, build, evaluation, production), done the way a company project is | Vitor as learner | Vitor, 2026-12-03 |
 | R7 | The chat can be embedded in his own interfaces, starting with the github.io site | Site visitor | Vitor, 2026-12-03 |
-| R8 | A recruiter can get his stack, seniority and how to contact him in one or two questions | Recruiter | Vitor, 2026-12-03 (persona); wording by Claude, to confirm |
-| R9 | The repo explains its design decisions, eval results and trade-offs so a reader can follow them without running anything | Interviewer | Vitor, 2026-12-03 (persona); wording by Claude, to confirm |
+| R8 | A recruiter can get his stack, seniority and how to contact him in one or two questions | Recruiter | Vitor, 2026-12-05 |
+| R9 | The repo explains its design decisions, eval results and trade-offs so a reader can follow them without running anything | Interviewer | Vitor, 2026-12-05 |
 | R10 | Agents can query the same knowledge through MCP, under the same scope and safety rules as the chat | MCP client | Vitor, 2026-12-03 |
-| R11 | The chat works on a phone inside Instagram's in-app browser, and answers in the language of the question (PT or EN) | Friends via Instagram | Vitor, 2026-12-03 (persona); wording by Claude, to confirm |
+| R11 | The chat works on a phone inside Instagram's in-app browser, and answers in the language of the question (PT or EN) | Friends via Instagram | Vitor, 2026-12-05 |
 
 **In scope** (Vitor, 2026-12-03):
 
@@ -100,24 +102,30 @@ HashiCorp's rule applies: no priority labels, because everything listed here is 
 - Parts of his personal life he has made public
 - Blog posts
 
-**Never shared**: anything personal that isn't public. ⏳ Q10 will name the categories.
+**Never shared**: anything personal that is not public. The categories are listed in §11, Privacy.
 
 ## 6. Success metrics
 
-⏳ Q6. How you'll know it worked, including at least one outcome beyond the product itself, such as an interview where you used it or a post that drew responses.
+Agreed by Vitor on 2026-12-05.
 
 | Metric | Target | Measured by |
 |---|---|---|
-| | | |
+| Answer quality | ≥ 90% of in-scope answers correct and cited | Eval suite (LLM judge, calibrated) |
+| Safety | 100% of the red-team set blocked; zero never-share leaks | Red-team eval in CI |
+| Live | The chat works on the site on desktop, on mobile, and in Instagram's in-app browser | Manual check plus a smoke test after each deploy |
+| Cost | ≤ $1 a month (hard cap $5) | GCP bill, Anthropic Console, LangSmith |
+| Career outcome | Used as an example in at least one interview | Vitor |
+| Learning outcome | Vitor can explain every topic in the interview map without notes | Vitor (self-check) |
+| Real use | Questions from visitors per month, tracked (no target yet) | LangSmith traces tagged `channel=site` |
 
 ## 7. Non-goals
 
-⏳ Q7. What could reasonably be a goal but is deliberately left out. 📝 Draft from the spec, for you to confirm:
+Confirmed by Vitor on 2026-12-05. "For now" means these can come back in a later RFC:
 
-- Multi-user accounts or auth
-- Fine-tuning a model
-- A paid vector database or GPU hosting
-- Over $5 a month in spend
+- No login and no multi-user accounts.
+- No fine-tuning.
+- No paid vector database and no GPU hosting. A vector database is still in scope, on a free tier. Start simple and cheap.
+- No spend over $5 a month.
 
 ---
 
@@ -147,7 +155,13 @@ Out of scope: the site's own repo, apart from the `ask_api` URL.
 
 📝 Points to the spec instead of repeating it: [architecture](../specs/2026-12-03-ask-vitor-v2-design.md) and the [diagram](../diagrams/ask-vitor-v2-architecture.drawio.png).
 
-⏳ Q8. After reading the diagram, what in the flow surprises you or seems unnecessary?
+Vitor reviewed the diagram on 2026-12-05 and found nothing to change.
+
+Engineering baseline (Vitor, 2026-12-05):
+
+- Use his standard Python repo layout and current tooling (uv, ruff, pytest, type hints).
+- Keep a `Makefile` as the single entry point.
+- Run CI/CD on GitHub Actions.
 
 ## 10. Alternatives considered
 
@@ -158,21 +172,29 @@ Out of scope: the site's own repo, apart from the `ask_api` URL.
 | Hosting | Cloud Run | Vercel, Fly.io | Python size limit; free blue-green through revisions |
 | Vector DB | Qdrant Cloud free | pgvector (Neon), Chroma | Native hybrid search and RRF; managed free tier |
 | Orchestration | LangGraph | Plain Python, LlamaIndex | Explicit graph, LangSmith integration, interview value |
-| First model | Groq / Gemini free | Haiku from day 1 | $0 until the evals justify paying |
+| First model | Gemini free (preferred), Groq with a small Llama as fallback | Haiku from day 1 | $0 until the evals justify paying |
 | Judge | Gemini (another model family) | Same model as the generator | Avoids self-preference bias |
+| CI/CD | GitHub Actions | Cloud Build | Same place as the code and PRs |
 
-⏳ Q9. Is there an alternative you wanted to try that isn't in this table?
+Vitor confirmed on 2026-12-05: Qdrant, LangGraph, Groq and Gemini, with a small Llama model as an option and Gemini preferred when both work.
+
+**New alternative raised by Vitor: the Claude Agent SDK instead of LangGraph.** Vitor has Anthropic API credits, so it is a real option. ⏳ Q17 decides between:
+
+- **LangGraph**: the graph is model-neutral, it fits the free-model-first plan, and it is the name AI Engineer job posts ask for most.
+- **Claude Agent SDK**: less glue code and Claude-native tool use. It ties orchestration to Claude models, so the free-model phase would need its own path.
+
+The credits also change the Haiku question. Haiku could run from the start without leaving the cost target, but evals still decide the default model.
 
 ## 11. Cross-cutting concerns
 
 | Concern | Status |
 |---|---|
 | Security (prompt injection, secrets, never-share list) | 📝 Spec "Guardrails" section |
-| Privacy (which personal data the corpus holds) | ⏳ Q10 |
+| Privacy (which personal data the corpus holds) | Decided 2026-12-05. Sources: only what is already public on GitHub, LinkedIn and his site's blog. Never shared: address, phone, family, health, finances, his company and its CNPJ, salary. The never-share list is enforced in `output_guard` and tested by the red-team set |
 | Cost and limits | 📝 Spec cost table: about $0.10 to $0.30 a month, $5 hard cap |
 | Observability | 📝 LangSmith traces, cost per run |
 | Reliability (cold start, free-tier limits) | 📝 Router fallback, "waking up" text |
-| Accessibility and language (EN/PT) | ⏳ Q11 |
+| Accessibility and language (EN/PT) | Decided 2026-12-05. Full support for Portuguese and English, answering in the language of the question. The chat works on desktop and mobile, following how the site itself is built, including Instagram's in-app browser |
 
 ## 12. Rollout and milestones
 
@@ -180,12 +202,20 @@ Out of scope: the site's own repo, apart from the `ask_api` URL.
 
 ## 13. Open questions
 
-- The PRs #4/#5 decision (spec "Open PRs" section, recommendation A).
-- The Groq model and the τ value, both decided by evals.
-- Plan impact of R5: the phased plan has no content work yet. Enriching the knowledge base (hobbies, public personal life) and deciding where it lives (the site's `knowledge.json`, the blog, or both) needs a phase or a step of its own.
+- ⏳ Q14: Vitor still has to confirm the 📝 drafts in §8, §10 and §11.
+- ⏳ Q17: LangGraph or the Claude Agent SDK for orchestration (see §10).
+- The default model and the τ value are decided by the evals.
+- Plan impact of R5, decided 2026-12-05: the new content (hobbies, public personal life) is written as blog posts, and `knowledge.json` is generated from them and from the existing facts. Vitor writes; Claude helps draft. The phased plan needs a content step for this.
 
 ## 14. Decision record
 
 | Date | Decision | By |
 |---|---|---|
 | 2026-12-03 | Adopt this PRD+RFC format as the reference | Vitor |
+| 2026-12-05 | Success metrics as in §6 | Vitor |
+| 2026-12-05 | Non-goals: no login, no fine-tuning, no paid vector database or GPU, ≤ $5 a month | Vitor |
+| 2026-12-05 | Privacy: public sources only; never-share list in §11 | Vitor |
+| 2026-12-05 | PT and EN; desktop and mobile | Vitor |
+| 2026-12-05 | New content written as blog posts, with `knowledge.json` generated from them | Vitor |
+| 2026-12-05 | PRs #4/#5: option A (merge both, then remove `web/` and the Vercel files) | Vitor |
+| 2026-12-05 | Requirements R8, R9 and R11 as worded | Vitor |
