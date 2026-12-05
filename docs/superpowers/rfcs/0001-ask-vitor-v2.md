@@ -6,7 +6,7 @@
 | Status | **In review** (Draft → In review → Approved → Superseded) |
 | Created | 2026-12-03 |
 | Reviewers | Vitor |
-| Related | [design spec](../specs/2026-12-03-ask-vitor-v2-design.md), [phased plan](../plans/2026-12-03-ask-vitor-v2-phased-plan.md), [diagram](../diagrams/ask-vitor-v2-architecture.drawio.png) |
+| Related | [design spec](../specs/2026-12-03-ask-vitor-v2-design.md), [phased plan](../plans/2026-12-03-ask-vitor-v2-phased-plan.md), [C4 diagrams](../diagrams/ask-vitor-v2-c4.drawio) |
 
 ## About this template
 
@@ -153,7 +153,7 @@ Out of scope: the site's own repo, apart from the `ask_api` URL.
 
 ## 9. Proposed design
 
-📝 Points to the spec instead of repeating it: [architecture](../specs/2026-12-03-ask-vitor-v2-design.md) and the [diagram](../diagrams/ask-vitor-v2-architecture.drawio.png).
+📝 Points to the spec instead of repeating it: [architecture](../specs/2026-12-03-ask-vitor-v2-design.md) and the C4 diagrams: [context](../diagrams/ask-vitor-v2-c4-1-context.drawio.png), [containers](../diagrams/ask-vitor-v2-c4-2-containers.drawio.png), [components](../diagrams/ask-vitor-v2-c4-3-components.drawio.png), [deployment](../diagrams/ask-vitor-v2-c4-4-deployment.drawio.png).
 
 Vitor reviewed the diagram on 2026-12-05 and found nothing to change.
 
@@ -218,4 +218,5 @@ The [phased plan](../plans/2026-12-03-ask-vitor-v2-phased-plan.md), revised from
 | 2026-12-05 | PRs #4/#5: option A (merge both, then remove `web/` and the Vercel files) | Vitor |
 | 2026-12-05 | Requirements R8, R9 and R11 as worded | Vitor |
 | 2026-12-05 | Drafts in §8, §10 and §11 confirmed (Q14); RFC moved to In review | Vitor |
+| 2026-12-05 | Architecture diagrams follow the C4 model (draw.io, four levels) | Vitor |
 | 2026-12-05 | Orchestration: LangGraph, not the Claude Agent SDK. Claude (Haiku) stays a candidate model behind the router | Vitor |

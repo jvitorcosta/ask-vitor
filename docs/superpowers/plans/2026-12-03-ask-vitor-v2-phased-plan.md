@@ -3,7 +3,7 @@
 Date: 2026-12-03, revised 2026-12-05 to match the RFC. Status: draft for Vitor's approval.
 RFC: [`../rfcs/0001-ask-vitor-v2.md`](../rfcs/0001-ask-vitor-v2.md). It states the problem, requirements R1–R11 and the success metrics; where this plan and the RFC disagree, the RFC wins.
 Spec: [`../specs/2026-12-03-ask-vitor-v2-design.md`](../specs/2026-12-03-ask-vitor-v2-design.md).
-Diagram: [`../diagrams/ask-vitor-v2-architecture.drawio.png`](../diagrams/ask-vitor-v2-architecture.drawio.png).
+Diagrams (C4 model): [`../diagrams/ask-vitor-v2-c4.drawio`](../diagrams/ask-vitor-v2-c4.drawio), four pages, from context down to deployment.
 
 This plan is the order of work, one PR per phase. Each phase ships something usable on its own and
 gets its own detailed task plan (TDD steps, files, commands) when it starts, written against the

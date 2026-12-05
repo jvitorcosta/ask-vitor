@@ -2,11 +2,23 @@
 
 Date: 2026-12-03. Status: draft for Vitor's approval. Nothing here is built yet.
 
-Diagram: [`../diagrams/ask-vitor-v2-architecture.drawio`](../diagrams/ask-vitor-v2-architecture.drawio)
-(PNG with the diagram embedded: [`ask-vitor-v2-architecture.drawio.png`](../diagrams/ask-vitor-v2-architecture.drawio.png)).
+Diagrams: [`../diagrams/ask-vitor-v2-c4.drawio`](../diagrams/ask-vitor-v2-c4.drawio) is one draw.io file with four
+pages, drawn in the [C4 model](https://c4model.com). Each page is also exported as a PNG with the diagram embedded
+(the images below). Read them in order:
+
+1. System context: the system as one box, who uses it, and what it depends on.
+2. Containers: the parts that run on their own, and how they talk.
+3. Components: the LangGraph flow inside the API.
+4. Deployment: where everything runs, and the blue-green release.
 Phased plan: [`../plans/2026-12-03-ask-vitor-v2-phased-plan.md`](../plans/2026-12-03-ask-vitor-v2-phased-plan.md).
 
-![Ask Vitor v2 architecture](../diagrams/ask-vitor-v2-architecture.drawio.png)
+![C4 level 1: system context](../diagrams/ask-vitor-v2-c4-1-context.drawio.png)
+
+![C4 level 2: containers](../diagrams/ask-vitor-v2-c4-2-containers.drawio.png)
+
+![C4 level 3: components of the API](../diagrams/ask-vitor-v2-c4-3-components.drawio.png)
+
+![Deployment](../diagrams/ask-vitor-v2-c4-4-deployment.drawio.png)
 
 ## Intent
 
